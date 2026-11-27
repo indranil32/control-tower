@@ -205,10 +205,37 @@ npm run lint      # eslint + tsc --noEmit
 npm test          # golden-file tests on the scoring engine
 ```
 
-The scoring tests are golden-file: fixed data in, exact scores and flags out. A typo in a
+55 tests across two suites.
+
+**Scoring** tests are golden-file: fixed data in, exact scores and flags out. A typo in a
 fact id silently yields `undefined → 0 → the penalty vanishes → the score rises`, and
 nothing else would catch it. Date-derived facts are evaluated against a frozen clock so
 the expectations don't rot.
+
+**Ingestion and registry** tests cover the validator every channel passes through, plus a
+cross-module invariant: every sheet declared in the registry must be discoverable by the
+scoring layer's `findSheet`. Rename a sheet in one place and not the other and scoring
+returns `null` for that whole system — the score rises and nothing complains.
+
+### Coverage gating
+
+Gated per path, because one global number would either gate nothing or force hollow
+controller tests written only to move a percentage.
+
+| Path | Threshold | Actual |
+|---|---|---|
+| `src/scoring/` | 85% lines | ~90% |
+| `src/ingest/validate.ts` | 85% lines | ~88% |
+| `src/registry/registry.ts` | 95% lines | 100% |
+| everything else | 12% lines | ~15% |
+
+`engine.ts`, `rules.ts`, `aggregate.ts`, `readers.ts` and `registry.ts` are at 100% lines;
+`summarizers.ts` is at 94%. Note Jest **excludes path-gated files from the global
+bucket**, so that 12% floor covers only the database-backed service layer — it is a
+regression floor on untested code, not a standard that was lowered. Controllers and the
+DB plumbing are excluded from collection and covered instead by the CI smoke step, which
+boots the API against a real Postgres, runs migrations twice, ingests through the API and
+asserts an unauthenticated write is refused.
 
 Two real defects were caught this way and are now regression-tested:
 
@@ -258,3 +285,4 @@ Tracked honestly rather than discovered later.
 | 10 | No row-level edit or delete through the UI. Corrections require re-ingesting the sheet. |
 | 11 | Sharing ESG's PostgreSQL server means a noisy-neighbour and blast-radius coupling between the two applications. Acceptable on a trial; separate servers before production. |
 | 12 | The PostgreSQL host is composed as `<server-name>.postgres.database.azure.com` rather than read from the resource, because ARM does not reliably short-circuit `reference()` inside `if()`. Use `dbHostOverride` for a non-standard FQDN or a sovereign cloud. |
+| 13 | No integration tests over the database-backed services (ingest, rules, alerts, insights, notify) or the HTTP controllers. The CI smoke step covers the happy path and the 401; everything else in that layer is unverified. This is the largest remaining test gap. |
