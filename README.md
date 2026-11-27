@@ -113,26 +113,90 @@ web form appends by default.
 
 ## Deploying to Azure
 
-Mirrors the ESG and TOS platforms: Container Apps, Bicep, GitHub Actions with OIDC
-federation (no stored client secret).
+Deploys alongside the ESG platform on the same trial subscription, **reusing its Azure
+identity**. Container Apps, Bicep, GitHub Actions with OIDC — same pattern as
+[port-esg](https://github.com/indranil32/port-esg) and TOS.
+
+### Why three steps and not one
+
+OIDC subjects are **repo-scoped**. ESG's federated credential names
+`repo:indranil32/port-esg:environment:azure-dev`, so it will not authenticate a token
+issued for `indranil32/control-tower`. The app registration, tenant, subscription and
+resource group are all shared; only one extra federated credential is needed.
+
+Each step below needs your Azure identity, which CI deliberately does not have.
 
 ```bash
-# one-time, run by a human with Azure access (Cloud Shell is fine)
-./infra/github-oidc-setup.sh <subscription-id> rg-ctrltower-dev indranil32/control-tower
+# 1. Let this repo use ESG's existing identity (adds a federated credential only)
+./infra/github-oidc-setup.sh <esg-resource-group>
+
+# 2. Create this app's login and database on the SHARED PostgreSQL server
+export PGPASSWORD='<esgadmin password>'
+export CTRLTOWER_DB_PASSWORD='<choose a strong password>'
+./infra/bootstrap-db.sh psql-esgdev-<uniq>-uksouth.postgres.database.azure.com
+
+# 3. First deployment (creates the container app)
+export ANTHROPIC_API_KEY='<optional; omit to deploy without AI>'
+export CTRLTOWER_INGEST_KEYS='<optional; needed for inbound API ingestion>'
+az deployment group create -g <esg-resource-group> \
+  --template-file infra/main.bicep --parameters infra/dev.bicepparam
 ```
 
-It prints the four GitHub Actions **variables** to set (`AZURE_CLIENT_ID`,
-`AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`) and the first
-`az deployment group create` to run. After that, pushes to `main` deploy automatically:
-build → scan → push to GHCR → update the Container App → wait healthy → smoke test →
-**roll back on failure**.
+Step 1 prints the four GitHub Actions **variables** to set on this repo — the same values
+port-esg uses. Also create an Actions environment named `azure-dev`, matching the
+federated credential subject.
 
-**Database:** `deployDatabase` defaults to `false` because the Azure trial subscription
-refuses a second PostgreSQL flexible server. Set `existingDbHost` to the ESG server and
-this app uses its own login and database on it. Flip to `true` on a subscription that
-allows another server.
+After that, pushes to `main` deploy automatically: build → scan → push to GHCR → update
+the container app → wait healthy → smoke test → **roll back on failure**.
 
----
+### Sharing the trial subscription
+
+The trial imposes two limits that the template works within:
+
+| Limit | How this handles it |
+|---|---|
+| One Container Apps managed environment | References ESG's (`cae-esgdev-<uniq>`) instead of creating a second |
+| A second PostgreSQL flexible server is refused | Creates its own **database and login** on ESG's server — the approach TOS takes |
+
+Shared resource names are derived with the same `uniqueString(resourceGroup().id)`
+expression ESG uses, so **deploy into the ESG resource group** and they resolve with
+nothing hardcoded. `sharedPrefix` must match ESG's `prefix` (`esgdev`).
+
+Set `reuseSharedInfra = false` (see `infra/prod.bicepparam`) on a subscription without
+those limits to get a dedicated environment, server and workspace.
+
+### ⚠️ If you share the resource group, fix port-esg's deploy job
+
+port-esg's workflow resolves its target with:
+
+```yaml
+APP=$(az containerapp list -g "$RG" --query "[0].name" -o tsv)
+```
+
+With two container apps in one group, `[0]` is **whichever Azure returns first** — so the
+ESG pipeline can deploy the ESG image onto the Control Tower app, or vice versa. This
+repo resolves by name instead:
+
+```yaml
+APP=$(az containerapp list -g "$RG" \
+        --query "[?starts_with(name, 'ca-ctrltower-')].name | [0]" -o tsv)
+```
+
+Apply the equivalent filter (`ca-esgdev-`) to port-esg before the first shared-group
+deployment. Until then, deploy Control Tower to its own resource group — pass that group
+to step 1 so the Contributor assignment is created for it.
+
+### Pipelines
+
+| Workflow | Jobs |
+|---|---|
+| `ci-cd.yml` | lint + typecheck + unit tests + migration idempotency + API smoke · web build · security scans · image build + scan · deploy + smoke + rollback |
+| `codeql.yml` | CodeQL static analysis, on push and weekly |
+
+Security gates match ESG's: dependency audit, gitleaks, Trivy (filesystem, IaC and
+image), and a Bicep build. The API smoke step in CI boots the service against a real
+Postgres, runs migrations twice to prove idempotency, and asserts that an unauthenticated
+ingestion POST is refused with 401.
 
 ## Testing
 
@@ -183,7 +247,7 @@ Tracked honestly rather than discovered later.
 | # | Limitation |
 |---|---|
 | 1 | Penalty weights and caps are hand-set, not calibrated against operational cost. |
-| 2 | No authentication enforced yet. `OIDC_ISSUER`/`OIDC_AUDIENCE` are wired into config but no guard is applied — **do not expose publicly with real data**. |
+| 2 | No authentication enforced yet. `OIDC_ISSUER`/`OIDC_AUDIENCE` are wired into config but no guard is applied — **do not expose publicly with real data**. ESG already federates Entra SSO; wiring the same app registration here is the natural next step. |
 | 3 | Ingest API keys are static strings, not per-system credentials with rotation. |
 | 4 | Single tenant. No port/terminal/facility scoping. |
 | 5 | Scores are snapshots; no trend analysis or period-over-period comparison yet (`score_run` history is recorded, so the data is there). |
@@ -192,3 +256,5 @@ Tracked honestly rather than discovered later.
 | 8 | The ten summarizers live in one file. Split per domain if it outgrows review — the `(sheets, rules) → summary` contract is already the seam. |
 | 9 | `expiredPermits` was added to the HSE ruleset after the defaults shipped; any ruleset exported before 2026.11.2 will lack it and merge from defaults on load. |
 | 10 | No row-level edit or delete through the UI. Corrections require re-ingesting the sheet. |
+| 11 | Sharing ESG's PostgreSQL server means a noisy-neighbour and blast-radius coupling between the two applications. Acceptable on a trial; separate servers before production. |
+| 12 | The PostgreSQL host is composed as `<server-name>.postgres.database.azure.com` rather than read from the resource, because ARM does not reliably short-circuit `reference()` inside `if()`. Use `dbHostOverride` for a non-standard FQDN or a sovereign cloud. |

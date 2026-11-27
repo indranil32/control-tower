@@ -1,78 +1,70 @@
 #!/usr/bin/env bash
-# One-time Azure setup for GitHub Actions deployment via OIDC federation.
+# Grants THIS repository deploy access using the SAME Azure identity the ESG app
+# already uses (the 'esg-github-deploy' Entra app registration).
 #
-# Run this yourself once (Cloud Shell is fine) — it needs your Azure identity,
-# which CI deliberately does not have. No client secret is ever created; GitHub
-# exchanges a short-lived OIDC token instead.
+# No new app registration, no new role assignment when deploying into the ESG
+# resource group — just one extra federated credential, because OIDC subjects are
+# repo-scoped: ESG's credential names repo:indranil32/port-esg and will not match
+# a token issued for indranil32/control-tower.
 #
-#   ./infra/github-oidc-setup.sh <subscription-id> [resource-group] [repo]
+# Run this yourself once (Cloud Shell is fine); it needs your Azure identity,
+# which CI deliberately does not have.
+#
+#   ./infra/github-oidc-setup.sh <resource-group> [repo] [environment] [app-display-name]
 set -euo pipefail
 
-SUBSCRIPTION="${1:?Usage: $0 <subscription-id> [resource-group] [owner/repo]}"
-RG="${2:-rg-ctrltower-dev}"
-REPO="${3:-indranil32/control-tower}"
-LOCATION="${LOCATION:-uaenorth}"
-APP_NAME="gh-ctrltower-deploy"
+RG="${1:?Usage: $0 <resource-group> [repo] [environment] [app-display-name]}"
+REPO="${2:-indranil32/control-tower}"
+ENVN="${3:-azure-dev}"
+APP_DISPLAY="${4:-esg-github-deploy}"
 
-echo "Subscription : $SUBSCRIPTION"
-echo "Resource grp : $RG ($LOCATION)"
-echo "Repository   : $REPO"
-echo
+SUB=$(az account show --query id -o tsv)
+TENANT=$(az account show --query tenantId -o tsv)
 
-az account set --subscription "$SUBSCRIPTION"
-az group create --name "$RG" --location "$LOCATION" --output none
-echo "Resource group ready."
-
-APP_ID=$(az ad app list --display-name "$APP_NAME" --query "[0].appId" -o tsv)
-if [ -z "$APP_ID" ]; then
-  APP_ID=$(az ad app create --display-name "$APP_NAME" --query appId -o tsv)
-  echo "Created app registration $APP_ID"
-else
-  echo "Reusing app registration $APP_ID"
+APPID=$(az ad app list --display-name "$APP_DISPLAY" --query "[0].appId" -o tsv)
+if [ -z "$APPID" ]; then
+  echo "Could not find the app registration '$APP_DISPLAY'."
+  echo "Either run port-esg/infra/github-oidc-setup.sh first, or pass a different display name."
+  exit 1
 fi
+echo "Reusing app registration '$APP_DISPLAY' ($APPID)"
 
-az ad sp create --id "$APP_ID" --output none 2>/dev/null || true
-
-# Federated credentials: main branch pushes, and the azure-dev environment.
-for SUBJECT in "repo:${REPO}:ref:refs/heads/main" "repo:${REPO}:environment:azure-dev"; do
-  NAME="fc-$(echo "$SUBJECT" | tr ':/' '--')"
-  az ad app federated-credential create --id "$APP_ID" --parameters "{
-    \"name\": \"${NAME:0:120}\",
-    \"issuer\": \"https://token.actions.githubusercontent.com\",
-    \"subject\": \"${SUBJECT}\",
-    \"audiences\": [\"api://AzureADTokenExchange\"]
-  }" --output none 2>/dev/null && echo "Federated credential added: $SUBJECT" \
-    || echo "Federated credential already present: $SUBJECT"
+# ESG federates on the environment subject, so match that shape. Both are added
+# because a workflow without an `environment:` emits the ref subject instead.
+for SUBJECT in "repo:$REPO:environment:$ENVN" "repo:$REPO:ref:refs/heads/main"; do
+  NAME="gh-$(echo "$SUBJECT" | tr ':/' '--')"
+  if az ad app federated-credential create --id "$APPID" --parameters "{
+      \"name\": \"${NAME:0:120}\",
+      \"issuer\": \"https://token.actions.githubusercontent.com\",
+      \"subject\": \"$SUBJECT\",
+      \"audiences\": [\"api://AzureADTokenExchange\"]
+    }" -o none 2>/dev/null; then
+    echo "  added federated credential: $SUBJECT"
+  else
+    echo "  already present:            $SUBJECT"
+  fi
 done
 
-# Contributor on the resource group only — not the subscription.
-az role assignment create \
-  --assignee "$APP_ID" \
-  --role Contributor \
-  --scope "/subscriptions/${SUBSCRIPTION}/resourceGroups/${RG}" \
-  --output none 2>/dev/null || true
-
-TENANT=$(az account show --query tenantId -o tsv)
+# Only needed if this deploys to a different resource group than ESG; the
+# existing Contributor assignment already covers the ESG group.
+SCOPE="/subscriptions/$SUB/resourceGroups/$RG"
+az role assignment create --assignee "$APPID" --role Contributor --scope "$SCOPE" -o none 2>/dev/null \
+  && echo "Granted Contributor on $RG" \
+  || echo "Contributor on $RG already in place"
 
 cat <<SUMMARY
 
-Done. Add these as GitHub Actions *variables* (Settings > Secrets and variables
-> Actions > Variables), not secrets — OIDC needs no secret:
+Set these as GitHub Actions *variables* on $REPO
+(Settings > Secrets and variables > Actions > Variables) — OIDC needs no secret.
+They are the same values port-esg uses:
 
-  AZURE_CLIENT_ID        $APP_ID
+  AZURE_CLIENT_ID        $APPID
   AZURE_TENANT_ID        $TENANT
-  AZURE_SUBSCRIPTION_ID  $SUBSCRIPTION
+  AZURE_SUBSCRIPTION_ID  $SUB
   AZURE_RESOURCE_GROUP   $RG
 
-Then create an Actions environment named 'azure-dev' in the repository.
+Also create an Actions environment named '$ENVN' on $REPO.
 
-First deployment (creates the Container App and database wiring):
-
-  export DB_ADMIN_PASSWORD='<choose a strong password>'
-  export ANTHROPIC_API_KEY='<optional; omit to deploy without AI>'
-  az deployment group create -g "$RG" \\
-    --template-file infra/main.bicep \\
-    --parameters infra/dev.bicepparam
-
-After that, pushes to main deploy automatically.
+If azure/login still fails with a subject mismatch, add a credential for the
+exact subject the error prints (some repos emit ID-based subject claims).
 SUMMARY
