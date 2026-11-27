@@ -18,7 +18,12 @@ RUN npm run build && npm prune --omit=dev
 FROM node:22-slim
 WORKDIR /srv
 ENV NODE_ENV=production
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+# OS patches, then remove npm. The runtime entrypoint is `node dist/main.js`, so
+# npm is never used here — and the npm bundled inside the base image carries its
+# own vulnerable dependencies (pacote, brace-expansion, ip-address) that the
+# image scan rightly flags. Deleting it removes the findings and shrinks the image.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=api /srv/node_modules ./node_modules
 COPY --from=api /srv/dist ./dist
 COPY --from=web /web/dist ./web/dist
