@@ -1,0 +1,32 @@
+# Local development stack. Production runs the same image on Azure Container Apps.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ctrltower
+      POSTGRES_PASSWORD: ctrltower
+      POSTGRES_DB: ctrltower
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ctrltower"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes: [ctrltower-db:/var/lib/postgresql/data]
+
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://ctrltower:ctrltower@db:5432/ctrltower
+      PORT: "8000"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5}
+      INGEST_API_KEYS: ${INGEST_API_KEYS:-dev-ingest-key}
+      ALERT_INTERVAL_SEC: "300"
+      APP_TZ: Asia/Dubai
+    ports: ["8000:8000"]
+
+volumes:
+  ctrltower-db:

@@ -1,0 +1,1204 @@
+{
+  "pcs": {
+    "Vessel Calls": [
+      {
+        "Vessel Name": "MV Horizon Star",
+        "IMO Number": "9456123",
+        "Voyage Number": "V.114W",
+        "Shipping Line": "MSC",
+        "Agent": "Gulf Shipping Agency",
+        "ETA": "2026-07-30 06:00",
+        "ATA": "2026-07-30 08:10",
+        "ETD": "2026-07-31 18:00",
+        "ATD": "",
+        "Current Status": "Berthed",
+        "Delay (Minutes)": 130,
+        "Assigned Berth": "Berth 4",
+        "Pilot Assigned": "Capt. R. Fernandes",
+        "Tug Assigned": "Tug 3, Tug 5"
+      },
+      {
+        "Vessel Name": "MV Delta Pioneer",
+        "IMO Number": "9788231",
+        "Voyage Number": "V.208E",
+        "Shipping Line": "CMA CGM",
+        "Agent": "Al Nasr Agencies",
+        "ETA": "2026-07-30 10:00",
+        "ATA": "2026-07-30 10:05",
+        "ETD": "2026-07-31 02:00",
+        "ATD": "",
+        "Current Status": "Berthed",
+        "Delay (Minutes)": 5,
+        "Assigned Berth": "Berth 2",
+        "Pilot Assigned": "Capt. S. Nair",
+        "Tug Assigned": "Tug 1"
+      },
+      {
+        "Vessel Name": "MV Crescent Trader",
+        "IMO Number": "9345671",
+        "Voyage Number": "V.077N",
+        "Shipping Line": "Maersk",
+        "Agent": "Gulf Shipping Agency",
+        "ETA": "2026-07-30 14:00",
+        "ATA": "",
+        "ETD": "",
+        "ATD": "",
+        "Current Status": "Inbound",
+        "Delay (Minutes)": 0,
+        "Assigned Berth": "Berth 6",
+        "Pilot Assigned": "TBC",
+        "Tug Assigned": "TBC"
+      },
+      {
+        "Vessel Name": "MV Amber Wave",
+        "IMO Number": "9564213",
+        "Voyage Number": "V.311S",
+        "Shipping Line": "Hapag-Lloyd",
+        "Agent": "Falcon Marine",
+        "ETA": "2026-07-30 05:00",
+        "ATA": "2026-07-30 08:40",
+        "ETD": "2026-07-31 20:00",
+        "ATD": "",
+        "Current Status": "Berthed",
+        "Delay (Minutes)": 220,
+        "Assigned Berth": "Berth 1",
+        "Pilot Assigned": "Capt. M. Al Suwaidi",
+        "Tug Assigned": "Tug 2, Tug 4"
+      },
+      {
+        "Vessel Name": "MV Northern Light",
+        "IMO Number": "9678845",
+        "Voyage Number": "V.019W",
+        "Shipping Line": "ONE",
+        "Agent": "Al Nasr Agencies",
+        "ETA": "2026-07-30 18:00",
+        "ATA": "",
+        "ETD": "",
+        "ATD": "",
+        "Current Status": "Anchorage",
+        "Delay (Minutes)": 0,
+        "Assigned Berth": "",
+        "Pilot Assigned": "",
+        "Tug Assigned": ""
+      },
+      {
+        "Vessel Name": "MV Silver Falcon",
+        "IMO Number": "9711098",
+        "Voyage Number": "V.402E",
+        "Shipping Line": "Evergreen",
+        "Agent": "Falcon Marine",
+        "ETA": "2026-07-30 09:00",
+        "ATA": "",
+        "ETD": "",
+        "ATD": "",
+        "Current Status": "Anchorage",
+        "Delay (Minutes)": 0,
+        "Assigned Berth": "",
+        "Pilot Assigned": "",
+        "Tug Assigned": ""
+      },
+      {
+        "Vessel Name": "MV Coral Voyager",
+        "IMO Number": "9622341",
+        "Voyage Number": "V.155N",
+        "Shipping Line": "COSCO",
+        "Agent": "Gulf Shipping Agency",
+        "ETA": "2026-07-29 22:00",
+        "ATA": "2026-07-29 22:15",
+        "ETD": "2026-07-30 12:00",
+        "ATD": "2026-07-30 12:40",
+        "Current Status": "Departed",
+        "Delay (Minutes)": 15,
+        "Assigned Berth": "Berth 3",
+        "Pilot Assigned": "Capt. S. Nair",
+        "Tug Assigned": "Tug 1"
+      },
+      {
+        "Vessel Name": "MV Desert Rose",
+        "IMO Number": "9533218",
+        "Voyage Number": "V.266W",
+        "Shipping Line": "MSC",
+        "Agent": "Al Nasr Agencies",
+        "ETA": "2026-07-29 15:00",
+        "ATA": "2026-07-29 15:05",
+        "ETD": "2026-07-30 04:00",
+        "ATD": "2026-07-30 04:20",
+        "Current Status": "Departed",
+        "Delay (Minutes)": 5,
+        "Assigned Berth": "Berth 2",
+        "Pilot Assigned": "Capt. R. Fernandes",
+        "Tug Assigned": "Tug 3"
+      },
+      {
+        "Vessel Name": "MV Oceanic Grace",
+        "IMO Number": "9699012",
+        "Voyage Number": "V.088S",
+        "Shipping Line": "CMA CGM",
+        "Agent": "Falcon Marine",
+        "ETA": "2026-07-31 03:00",
+        "ATA": "",
+        "ETD": "",
+        "ATD": "",
+        "Current Status": "Inbound",
+        "Delay (Minutes)": 0,
+        "Assigned Berth": "Berth 5",
+        "Pilot Assigned": "TBC",
+        "Tug Assigned": "TBC"
+      },
+      {
+        "Vessel Name": "MV Atlas Endeavour",
+        "IMO Number": "9744556",
+        "Voyage Number": "V.199E",
+        "Shipping Line": "Hapag-Lloyd",
+        "Agent": "Gulf Shipping Agency",
+        "ETA": "2026-07-30 12:00",
+        "ATA": "2026-07-30 15:50",
+        "ETD": "",
+        "ATD": "",
+        "Current Status": "Berthed",
+        "Delay (Minutes)": 230,
+        "Assigned Berth": "Berth 4",
+        "Pilot Assigned": "Capt. M. Al Suwaidi",
+        "Tug Assigned": "Tug 2"
+      },
+      {
+        "Vessel Name": "MV Pearl Trader",
+        "IMO Number": "9812345",
+        "Voyage Number": "V.033N",
+        "Shipping Line": "ONE",
+        "Agent": "Falcon Marine",
+        "ETA": "2026-07-30 20:00",
+        "ATA": "2026-07-30 20:10",
+        "ETD": "",
+        "ATD": "",
+        "Current Status": "Berthed",
+        "Delay (Minutes)": 10,
+        "Assigned Berth": "Berth 2",
+        "Pilot Assigned": "Capt. S. Nair",
+        "Tug Assigned": "Tug 1"
+      },
+      {
+        "Vessel Name": "MV Falcon Bay",
+        "IMO Number": "9655009",
+        "Voyage Number": "V.144W",
+        "Shipping Line": "Evergreen",
+        "Agent": "Al Nasr Agencies",
+        "ETA": "2026-07-31 08:00",
+        "ATA": "",
+        "ETD": "",
+        "ATD": "",
+        "Current Status": "Inbound",
+        "Delay (Minutes)": 0,
+        "Assigned Berth": "Berth 6",
+        "Pilot Assigned": "TBC",
+        "Tug Assigned": "TBC"
+      }
+    ],
+    "Cargo Summary": [
+      {
+        "Cargo Type": "Containerised",
+        "Import TEU": 4200,
+        "Export TEU": 3100,
+        "Transshipment TEU": 1800,
+        "Empty Containers": 640,
+        "Hazardous Cargo": 3,
+        "Reefer Containers": 210
+      },
+      {
+        "Cargo Type": "Bulk",
+        "Import TEU": 0,
+        "Export TEU": 0,
+        "Transshipment TEU": 0,
+        "Empty Containers": 0,
+        "Hazardous Cargo": 0,
+        "Reefer Containers": 0
+      },
+      {
+        "Cargo Type": "Break Bulk / Project Cargo",
+        "Import TEU": 0,
+        "Export TEU": 0,
+        "Transshipment TEU": 0,
+        "Empty Containers": 0,
+        "Hazardous Cargo": 1,
+        "Reefer Containers": 0
+      }
+    ],
+    "Trade Documents": [
+      {
+        "Manifest Status": "Complete",
+        "Bill of Lading Status": "Complete",
+        "Delivery Order Status": "Pending",
+        "Customs Declaration Status": "Submitted",
+        "Missing Documents": "Certificate of Origin",
+        "Inspection Required": "Yes"
+      },
+      {
+        "Manifest Status": "Complete",
+        "Bill of Lading Status": "Complete",
+        "Delivery Order Status": "Complete",
+        "Customs Declaration Status": "Cleared",
+        "Missing Documents": "",
+        "Inspection Required": "No"
+      },
+      {
+        "Manifest Status": "Pending",
+        "Bill of Lading Status": "Complete",
+        "Delivery Order Status": "Pending",
+        "Customs Declaration Status": "Submitted",
+        "Missing Documents": "",
+        "Inspection Required": "No"
+      },
+      {
+        "Manifest Status": "Complete",
+        "Bill of Lading Status": "Pending",
+        "Delivery Order Status": "Pending",
+        "Customs Declaration Status": "Draft",
+        "Missing Documents": "Bill of Lading original copy",
+        "Inspection Required": "Yes"
+      },
+      {
+        "Manifest Status": "Complete",
+        "Bill of Lading Status": "Complete",
+        "Delivery Order Status": "Complete",
+        "Customs Declaration Status": "Cleared",
+        "Missing Documents": "",
+        "Inspection Required": "No"
+      },
+      {
+        "Manifest Status": "Complete",
+        "Bill of Lading Status": "Complete",
+        "Delivery Order Status": "Complete",
+        "Customs Declaration Status": "Cleared",
+        "Missing Documents": "",
+        "Inspection Required": "No"
+      },
+      {
+        "Manifest Status": "Complete",
+        "Bill of Lading Status": "Complete",
+        "Delivery Order Status": "Pending",
+        "Customs Declaration Status": "Submitted",
+        "Missing Documents": "Packing List",
+        "Inspection Required": "Yes"
+      },
+      {
+        "Manifest Status": "Pending",
+        "Bill of Lading Status": "Pending",
+        "Delivery Order Status": "Pending",
+        "Customs Declaration Status": "Draft",
+        "Missing Documents": "Certificate of Origin, Insurance Certificate",
+        "Inspection Required": "Yes"
+      },
+      {
+        "Manifest Status": "Complete",
+        "Bill of Lading Status": "Complete",
+        "Delivery Order Status": "Complete",
+        "Customs Declaration Status": "Cleared",
+        "Missing Documents": "",
+        "Inspection Required": "No"
+      },
+      {
+        "Manifest Status": "Complete",
+        "Bill of Lading Status": "Complete",
+        "Delivery Order Status": "Complete",
+        "Customs Declaration Status": "Cleared",
+        "Missing Documents": "",
+        "Inspection Required": "No"
+      }
+    ]
+  },
+  "harbour": {
+    "Berth Utilisation": [
+      {
+        "Berth": "Berth 1",
+        "Occupancy %": 96,
+        "Vessel Assigned": "MV Amber Wave",
+        "Planned Departure": "2026-07-31 20:00",
+        "Next Arrival": "MV Falcon Bay",
+        "Maintenance Window": ""
+      },
+      {
+        "Berth": "Berth 2",
+        "Occupancy %": 72,
+        "Vessel Assigned": "MV Delta Pioneer",
+        "Planned Departure": "2026-07-31 02:00",
+        "Next Arrival": "MV Pearl Trader",
+        "Maintenance Window": ""
+      },
+      {
+        "Berth": "Berth 3",
+        "Occupancy %": 38,
+        "Vessel Assigned": "",
+        "Planned Departure": "",
+        "Next Arrival": "Unassigned",
+        "Maintenance Window": ""
+      },
+      {
+        "Berth": "Berth 4",
+        "Occupancy %": 94,
+        "Vessel Assigned": "MV Horizon Star",
+        "Planned Departure": "2026-07-31 18:00",
+        "Next Arrival": "MV Atlas Endeavour",
+        "Maintenance Window": ""
+      },
+      {
+        "Berth": "Berth 5",
+        "Occupancy %": 55,
+        "Vessel Assigned": "MV Oceanic Grace",
+        "Planned Departure": "2026-08-01 06:00",
+        "Next Arrival": "TBC",
+        "Maintenance Window": ""
+      },
+      {
+        "Berth": "Berth 6",
+        "Occupancy %": 40,
+        "Vessel Assigned": "MV Crescent Trader",
+        "Planned Departure": "2026-08-01 02:00",
+        "Next Arrival": "TBC",
+        "Maintenance Window": "2026-08-02"
+      },
+      {
+        "Berth": "Berth 7",
+        "Occupancy %": 28,
+        "Vessel Assigned": "",
+        "Planned Departure": "",
+        "Next Arrival": "Unassigned",
+        "Maintenance Window": "2026-08-05 to 2026-08-06"
+      },
+      {
+        "Berth": "Berth 8",
+        "Occupancy %": 61,
+        "Vessel Assigned": "",
+        "Planned Departure": "",
+        "Next Arrival": "Unassigned",
+        "Maintenance Window": ""
+      }
+    ],
+    "Marine Services": [
+      {
+        "Pilot Availability": "2 of 4 on duty",
+        "Tug Availability": "3 of 5 available",
+        "Mooring Crew": "Full crew on shift",
+        "Channel Availability": "Open"
+      },
+      {
+        "Pilot Availability": "3 of 4 on duty",
+        "Tug Availability": "4 of 5 available",
+        "Mooring Crew": "Full crew on shift",
+        "Channel Availability": "Open"
+      }
+    ],
+    "Anchorage Queue": [
+      {
+        "Vessel": "MV Northern Light",
+        "Waiting Time": 210,
+        "Reason for Delay": "Berth congestion"
+      },
+      {
+        "Vessel": "MV Silver Falcon",
+        "Waiting Time": 340,
+        "Reason for Delay": "Awaiting pilot availability"
+      },
+      {
+        "Vessel": "MV Falcon Bay",
+        "Waiting Time": 95,
+        "Reason for Delay": "Awaiting tide window"
+      }
+    ]
+  },
+  "terminal": {
+    "Yard Operations": [
+      {
+        "Yard Occupancy": 88,
+        "Available Capacity": 12,
+        "Reefer Slots": 180,
+        "Dangerous Goods Area Utilisation": 55
+      },
+      {
+        "Yard Occupancy": 91,
+        "Available Capacity": 9,
+        "Reefer Slots": 176,
+        "Dangerous Goods Area Utilisation": 61
+      },
+      {
+        "Yard Occupancy": 85,
+        "Available Capacity": 15,
+        "Reefer Slots": 184,
+        "Dangerous Goods Area Utilisation": 49
+      }
+    ],
+    "Crane Productivity": [
+      {
+        "Crane ID": "QC-01",
+        "Moves per Hour": 28,
+        "Downtime": 4,
+        "Utilisation": 82
+      },
+      {
+        "Crane ID": "QC-02",
+        "Moves per Hour": 22,
+        "Downtime": 18,
+        "Utilisation": 61
+      },
+      {
+        "Crane ID": "QC-03",
+        "Moves per Hour": 30,
+        "Downtime": 2,
+        "Utilisation": 90
+      },
+      {
+        "Crane ID": "QC-04",
+        "Moves per Hour": 26,
+        "Downtime": 6,
+        "Utilisation": 84
+      },
+      {
+        "Crane ID": "QC-05",
+        "Moves per Hour": 19,
+        "Downtime": 22,
+        "Utilisation": 58
+      },
+      {
+        "Crane ID": "QC-06",
+        "Moves per Hour": 29,
+        "Downtime": 3,
+        "Utilisation": 88
+      }
+    ],
+    "Gate Operations": [
+      {
+        "Trucks Processed": 640,
+        "Average Turnaround Time": 34,
+        "Gate Queue Length": 19,
+        "Peak Hour Traffic": "07:00-09:00"
+      },
+      {
+        "Trucks Processed": 585,
+        "Average Turnaround Time": 29,
+        "Gate Queue Length": 14,
+        "Peak Hour Traffic": "13:00-15:00"
+      },
+      {
+        "Trucks Processed": 702,
+        "Average Turnaround Time": 41,
+        "Gate Queue Length": 24,
+        "Peak Hour Traffic": "16:00-18:00"
+      }
+    ]
+  },
+  "customs": {
+    "Customs Clearance": [
+      {
+        "Declaration Number": "DEC-10021",
+        "Risk Category": "High",
+        "Inspection Status": "In Progress",
+        "Release Status": "Held",
+        "Clearance Time": 26
+      },
+      {
+        "Declaration Number": "DEC-10022",
+        "Risk Category": "Low",
+        "Inspection Status": "Not Required",
+        "Release Status": "Released",
+        "Clearance Time": 4
+      },
+      {
+        "Declaration Number": "DEC-10023",
+        "Risk Category": "Medium",
+        "Inspection Status": "Complete",
+        "Release Status": "Released",
+        "Clearance Time": 9
+      },
+      {
+        "Declaration Number": "DEC-10024",
+        "Risk Category": "Low",
+        "Inspection Status": "Not Required",
+        "Release Status": "Released",
+        "Clearance Time": 3
+      },
+      {
+        "Declaration Number": "DEC-10025",
+        "Risk Category": "High",
+        "Inspection Status": "In Progress",
+        "Release Status": "Held",
+        "Clearance Time": 31
+      },
+      {
+        "Declaration Number": "DEC-10026",
+        "Risk Category": "Medium",
+        "Inspection Status": "Complete",
+        "Release Status": "Released",
+        "Clearance Time": 11
+      },
+      {
+        "Declaration Number": "DEC-10027",
+        "Risk Category": "Low",
+        "Inspection Status": "Not Required",
+        "Release Status": "Released",
+        "Clearance Time": 5
+      },
+      {
+        "Declaration Number": "DEC-10028",
+        "Risk Category": "High",
+        "Inspection Status": "Scheduled",
+        "Release Status": "Held",
+        "Clearance Time": 18
+      },
+      {
+        "Declaration Number": "DEC-10029",
+        "Risk Category": "Medium",
+        "Inspection Status": "Complete",
+        "Release Status": "Released",
+        "Clearance Time": 8
+      },
+      {
+        "Declaration Number": "DEC-10030",
+        "Risk Category": "Low",
+        "Inspection Status": "Not Required",
+        "Release Status": "Released",
+        "Clearance Time": 4
+      },
+      {
+        "Declaration Number": "DEC-10031",
+        "Risk Category": "Low",
+        "Inspection Status": "Not Required",
+        "Release Status": "Released",
+        "Clearance Time": 3
+      },
+      {
+        "Declaration Number": "DEC-10032",
+        "Risk Category": "Medium",
+        "Inspection Status": "In Progress",
+        "Release Status": "Held",
+        "Clearance Time": 15
+      }
+    ],
+    "Inspections": [
+      {
+        "Agency": "Food Safety Authority",
+        "Inspection Type": "Physical",
+        "Pending": 6,
+        "Completed": 14,
+        "Delayed": 2
+      },
+      {
+        "Agency": "Customs",
+        "Inspection Type": "Document",
+        "Pending": 3,
+        "Completed": 40,
+        "Delayed": 0
+      },
+      {
+        "Agency": "Agriculture & Quarantine",
+        "Inspection Type": "Physical",
+        "Pending": 9,
+        "Completed": 11,
+        "Delayed": 3
+      },
+      {
+        "Agency": "Port Health Authority",
+        "Inspection Type": "Document",
+        "Pending": 2,
+        "Completed": 22,
+        "Delayed": 0
+      }
+    ]
+  },
+  "finance": {
+    "Revenue": [
+      {
+        "Marine Dues": 1250000,
+        "Port Charges": 2100000,
+        "Storage Revenue": 480000,
+        "Utility Revenue": 210000,
+        "Concession Revenue": 640000,
+        "Other Revenue": 90000
+      }
+    ],
+    "Receivables": [
+      {
+        "Customer": "Al Waha Logistics",
+        "Outstanding Amount": 890000,
+        "Ageing": "90+ days",
+        "Risk Rating": "High"
+      },
+      {
+        "Customer": "Continental Freight LLC",
+        "Outstanding Amount": 210000,
+        "Ageing": "30 days",
+        "Risk Rating": "Low"
+      },
+      {
+        "Customer": "Meridian Shipping Co",
+        "Outstanding Amount": 460000,
+        "Ageing": "60 days",
+        "Risk Rating": "Medium"
+      },
+      {
+        "Customer": "Silk Route Traders",
+        "Outstanding Amount": 675000,
+        "Ageing": "90+ days",
+        "Risk Rating": "High"
+      },
+      {
+        "Customer": "Blue Horizon Cargo",
+        "Outstanding Amount": 95000,
+        "Ageing": "15 days",
+        "Risk Rating": "Low"
+      },
+      {
+        "Customer": "Falcon Freight Solutions",
+        "Outstanding Amount": 320000,
+        "Ageing": "45 days",
+        "Risk Rating": "Medium"
+      },
+      {
+        "Customer": "Orient Star Shipping",
+        "Outstanding Amount": 140000,
+        "Ageing": "30 days",
+        "Risk Rating": "Low"
+      },
+      {
+        "Customer": "Desert Line Logistics",
+        "Outstanding Amount": 58000,
+        "Ageing": "15 days",
+        "Risk Rating": "Low"
+      }
+    ],
+    "Budget vs Actual": [
+      {
+        "Business Unit": "Terminal Operations",
+        "Budget": 5000000,
+        "Actual": 5320000,
+        "Variance": -320000
+      },
+      {
+        "Business Unit": "Marine Services",
+        "Budget": 2000000,
+        "Actual": 1890000,
+        "Variance": 110000
+      },
+      {
+        "Business Unit": "Corporate",
+        "Budget": 1200000,
+        "Actual": 1180000,
+        "Variance": 20000
+      },
+      {
+        "Business Unit": "Customs Facilitation",
+        "Budget": 800000,
+        "Actual": 940000,
+        "Variance": -140000
+      },
+      {
+        "Business Unit": "Asset Maintenance",
+        "Budget": 1500000,
+        "Actual": 1465000,
+        "Variance": 35000
+      },
+      {
+        "Business Unit": "HSE & Compliance",
+        "Budget": 650000,
+        "Actual": 610000,
+        "Variance": 40000
+      }
+    ]
+  },
+  "asset": {
+    "Asset Register": [
+      {
+        "Asset ID": "AST-001",
+        "Asset Name": "Quay Crane 2",
+        "Asset Category": "Crane",
+        "Location": "Berth 2",
+        "Criticality": "High",
+        "Current Health Score": 42,
+        "Remaining Useful Life": "2 years"
+      },
+      {
+        "Asset ID": "AST-002",
+        "Asset Name": "Yard RTG 7",
+        "Asset Category": "RTG",
+        "Location": "Yard Block C",
+        "Criticality": "Medium",
+        "Current Health Score": 78,
+        "Remaining Useful Life": "6 years"
+      },
+      {
+        "Asset ID": "AST-003",
+        "Asset Name": "Fender System B1",
+        "Asset Category": "Marine Structure",
+        "Location": "Berth 1",
+        "Criticality": "High",
+        "Current Health Score": 35,
+        "Remaining Useful Life": "1 year"
+      },
+      {
+        "Asset ID": "AST-004",
+        "Asset Name": "Gate Scanner 3",
+        "Asset Category": "Security & Scanning",
+        "Location": "Main Gate",
+        "Criticality": "High",
+        "Current Health Score": 66,
+        "Remaining Useful Life": "4 years"
+      },
+      {
+        "Asset ID": "AST-005",
+        "Asset Name": "Reefer Plug Bank 2",
+        "Asset Category": "Electrical",
+        "Location": "Yard Block D",
+        "Criticality": "Medium",
+        "Current Health Score": 81,
+        "Remaining Useful Life": "7 years"
+      },
+      {
+        "Asset ID": "AST-006",
+        "Asset Name": "Quay Crane 5",
+        "Asset Category": "Crane",
+        "Location": "Berth 5",
+        "Criticality": "High",
+        "Current Health Score": 90,
+        "Remaining Useful Life": "10 years"
+      },
+      {
+        "Asset ID": "AST-007",
+        "Asset Name": "Fire Water Pump Station",
+        "Asset Category": "HSE Infrastructure",
+        "Location": "Terminal 2",
+        "Criticality": "High",
+        "Current Health Score": 47,
+        "Remaining Useful Life": "2 years"
+      },
+      {
+        "Asset ID": "AST-008",
+        "Asset Name": "Yard RTG 3",
+        "Asset Category": "RTG",
+        "Location": "Yard Block A",
+        "Criticality": "Medium",
+        "Current Health Score": 73,
+        "Remaining Useful Life": "5 years"
+      },
+      {
+        "Asset ID": "AST-009",
+        "Asset Name": "Berth 6 Fender System",
+        "Asset Category": "Marine Structure",
+        "Location": "Berth 6",
+        "Criticality": "Medium",
+        "Current Health Score": 85,
+        "Remaining Useful Life": "8 years"
+      },
+      {
+        "Asset ID": "AST-010",
+        "Asset Name": "Substation Transformer 1",
+        "Asset Category": "Electrical",
+        "Location": "Terminal 1",
+        "Criticality": "High",
+        "Current Health Score": 58,
+        "Remaining Useful Life": "3 years"
+      }
+    ],
+    "Maintenance": [
+      {
+        "Work Order": "WO-2201",
+        "Preventive or Corrective": "Corrective",
+        "Status": "Open",
+        "Last Maintenance": "2026-05-12",
+        "Next Maintenance": "2026-07-10",
+        "Estimated Cost": 45000
+      },
+      {
+        "Work Order": "WO-2202",
+        "Preventive or Corrective": "Preventive",
+        "Status": "Scheduled",
+        "Last Maintenance": "2026-06-01",
+        "Next Maintenance": "2026-09-01",
+        "Estimated Cost": 12000
+      },
+      {
+        "Work Order": "WO-2203",
+        "Preventive or Corrective": "Corrective",
+        "Status": "Open",
+        "Last Maintenance": "2026-04-20",
+        "Next Maintenance": "2026-07-15",
+        "Estimated Cost": 68000
+      },
+      {
+        "Work Order": "WO-2204",
+        "Preventive or Corrective": "Preventive",
+        "Status": "Completed",
+        "Last Maintenance": "2026-07-01",
+        "Next Maintenance": "2027-01-01",
+        "Estimated Cost": 9000
+      },
+      {
+        "Work Order": "WO-2205",
+        "Preventive or Corrective": "Preventive",
+        "Status": "Scheduled",
+        "Last Maintenance": "2026-03-15",
+        "Next Maintenance": "2026-09-15",
+        "Estimated Cost": 14500
+      },
+      {
+        "Work Order": "WO-2206",
+        "Preventive or Corrective": "Corrective",
+        "Status": "Open",
+        "Last Maintenance": "2026-06-28",
+        "Next Maintenance": "2026-07-20",
+        "Estimated Cost": 22000
+      }
+    ],
+    "Asset Performance": [
+      {
+        "Availability": 91,
+        "MTBF": 420,
+        "MTTR": 6,
+        "Failure Count": 3,
+        "Downtime": 14
+      },
+      {
+        "Availability": 76,
+        "MTBF": 180,
+        "MTTR": 14,
+        "Failure Count": 7,
+        "Downtime": 38
+      },
+      {
+        "Availability": 95,
+        "MTBF": 610,
+        "MTTR": 4,
+        "Failure Count": 1,
+        "Downtime": 5
+      },
+      {
+        "Availability": 88,
+        "MTBF": 340,
+        "MTTR": 9,
+        "Failure Count": 4,
+        "Downtime": 19
+      }
+    ]
+  },
+  "hse": {
+    "Safety Incidents": [
+      {
+        "Incident ID": "INC-301",
+        "Date": "2026-07-22",
+        "Location": "Terminal 2 Yard",
+        "Severity": "High",
+        "Injury Classification": "Lost Time Injury",
+        "Root Cause": "Inadequate traffic segregation",
+        "Status": "Open"
+      },
+      {
+        "Incident ID": "INC-302",
+        "Date": "2026-07-25",
+        "Location": "Berth 1",
+        "Severity": "Low",
+        "Injury Classification": "First Aid",
+        "Root Cause": "Slip on wet surface",
+        "Status": "Closed"
+      },
+      {
+        "Incident ID": "INC-303",
+        "Date": "2026-07-18",
+        "Location": "Gate Complex",
+        "Severity": "Medium",
+        "Injury Classification": "Near Miss (recorded)",
+        "Root Cause": "Vehicle reversing without spotter",
+        "Status": "Closed"
+      },
+      {
+        "Incident ID": "INC-304",
+        "Date": "2026-07-27",
+        "Location": "Yard Block C",
+        "Severity": "Medium",
+        "Injury Classification": "First Aid",
+        "Root Cause": "Manual handling technique",
+        "Status": "Open"
+      },
+      {
+        "Incident ID": "INC-305",
+        "Date": "2026-07-10",
+        "Location": "Workshop",
+        "Severity": "Low",
+        "Injury Classification": "First Aid",
+        "Root Cause": "PPE non-compliance",
+        "Status": "Closed"
+      }
+    ],
+    "Near Misses": [
+      {
+        "Area": "Container Yard Block C",
+        "Description": "Reach stacker near-collision with pedestrian",
+        "Risk Rating": "High",
+        "Corrective Action": "Revised pedestrian/vehicle traffic segregation"
+      },
+      {
+        "Area": "Berth 4",
+        "Description": "Mooring line under tension released near crew",
+        "Risk Rating": "Medium",
+        "Corrective Action": "Reinforced toolbox talk on line handling"
+      },
+      {
+        "Area": "Main Gate",
+        "Description": "Truck driver bypassed weighbridge queue",
+        "Risk Rating": "Low",
+        "Corrective Action": "Additional signage installed"
+      }
+    ],
+    "Environmental": [
+      {
+        "Oil Spill": "None",
+        "Air Quality": "Moderate",
+        "Water Quality": "Good",
+        "Waste Disposal": "Compliant",
+        "Noise": "Within limits",
+        "Carbon Emissions": "2.1 tCO2/TEU"
+      },
+      {
+        "Oil Spill": "None",
+        "Air Quality": "Good",
+        "Water Quality": "Good",
+        "Waste Disposal": "Compliant",
+        "Noise": "Within limits",
+        "Carbon Emissions": "2.0 tCO2/TEU"
+      }
+    ],
+    "Permit to Work": [
+      {
+        "Permit Number": "PTW-551",
+        "Work Type": "Hot Work",
+        "Contractor": "Gulf Marine Services",
+        "Expiry": "2026-08-04",
+        "Status": "Active"
+      },
+      {
+        "Permit Number": "PTW-552",
+        "Work Type": "Confined Space Entry",
+        "Contractor": "Falcon Engineering",
+        "Expiry": "2026-09-10",
+        "Status": "Active"
+      },
+      {
+        "Permit Number": "PTW-553",
+        "Work Type": "Working at Height",
+        "Contractor": "Gulf Marine Services",
+        "Expiry": "2026-08-15",
+        "Status": "Active"
+      }
+    ]
+  },
+  "customer": {
+    "Complaints": [
+      {
+        "Customer": "Meridian Shipping Co",
+        "Complaint Category": "Delayed Release",
+        "Priority": "High",
+        "Status": "Open",
+        "Resolution Time": ""
+      },
+      {
+        "Customer": "Continental Freight LLC",
+        "Complaint Category": "Billing Query",
+        "Priority": "Low",
+        "Status": "Resolved",
+        "Resolution Time": "2 days"
+      },
+      {
+        "Customer": "Silk Route Traders",
+        "Complaint Category": "Documentation Error",
+        "Priority": "High",
+        "Status": "Open",
+        "Resolution Time": ""
+      },
+      {
+        "Customer": "Blue Horizon Cargo",
+        "Complaint Category": "Gate Congestion",
+        "Priority": "Medium",
+        "Status": "Resolved",
+        "Resolution Time": "1 day"
+      },
+      {
+        "Customer": "Orient Star Shipping",
+        "Complaint Category": "Damage Claim",
+        "Priority": "Medium",
+        "Status": "In Progress",
+        "Resolution Time": ""
+      },
+      {
+        "Customer": "Falcon Freight Solutions",
+        "Complaint Category": "Billing Query",
+        "Priority": "Low",
+        "Status": "Resolved",
+        "Resolution Time": "3 days"
+      }
+    ],
+    "SLA Performance": [
+      {
+        "Service": "Gate Turnaround",
+        "SLA Target": 30,
+        "Actual": 34,
+        "Compliance %": 84
+      },
+      {
+        "Service": "Vessel Berthing Window",
+        "SLA Target": 60,
+        "Actual": 58,
+        "Compliance %": 97
+      },
+      {
+        "Service": "Documentation Processing",
+        "SLA Target": 24,
+        "Actual": 22,
+        "Compliance %": 96
+      },
+      {
+        "Service": "Container Release",
+        "SLA Target": 12,
+        "Actual": 15,
+        "Compliance %": 82
+      },
+      {
+        "Service": "Complaint Resolution",
+        "SLA Target": 48,
+        "Actual": 44,
+        "Compliance %": 93
+      }
+    ]
+  },
+  "risk": {
+    "Risk Register": [
+      {
+        "Risk": "Single point of failure - main gate scanner",
+        "Category": "Operational",
+        "Likelihood": "Medium",
+        "Impact": "High",
+        "Current Rating": "High",
+        "Mitigation": "Procure backup scanning unit",
+        "Risk Owner": "Head of Terminal Ops"
+      },
+      {
+        "Risk": "Cyber exposure - legacy PCS integration",
+        "Category": "Technology",
+        "Likelihood": "Medium",
+        "Impact": "Critical",
+        "Current Rating": "Critical",
+        "Mitigation": "Network segmentation and MFA rollout",
+        "Risk Owner": "CIO"
+      },
+      {
+        "Risk": "Customer concentration - top 3 accounts",
+        "Category": "Commercial",
+        "Likelihood": "Low",
+        "Impact": "Medium",
+        "Current Rating": "Medium",
+        "Mitigation": "Diversify customer base via new trade lanes",
+        "Risk Owner": "CCO"
+      },
+      {
+        "Risk": "Quay crane fleet ageing",
+        "Category": "Asset",
+        "Likelihood": "Medium",
+        "Impact": "Medium",
+        "Current Rating": "Medium",
+        "Mitigation": "Phased crane replacement program",
+        "Risk Owner": "Head of Engineering"
+      },
+      {
+        "Risk": "Regional shipping route disruption",
+        "Category": "External / Geopolitical",
+        "Likelihood": "Medium",
+        "Impact": "High",
+        "Current Rating": "High",
+        "Mitigation": "Scenario planning with shipping lines",
+        "Risk Owner": "COO"
+      },
+      {
+        "Risk": "Key talent attrition - crane operators",
+        "Category": "People",
+        "Likelihood": "Low",
+        "Impact": "Medium",
+        "Current Rating": "Low",
+        "Mitigation": "Retention program and training pipeline",
+        "Risk Owner": "Head of HR"
+      }
+    ],
+    "Business Continuity": [
+      {
+        "Scenario": "Extended power outage",
+        "Preparedness": "Partial",
+        "Recovery Time Objective": "4 hours",
+        "Current Status": "Not Ready"
+      },
+      {
+        "Scenario": "Cyclone landfall",
+        "Preparedness": "Full",
+        "Recovery Time Objective": "24 hours",
+        "Current Status": "Ready"
+      },
+      {
+        "Scenario": "Major cyber incident",
+        "Preparedness": "Partial",
+        "Recovery Time Objective": "8 hours",
+        "Current Status": "Not Ready"
+      },
+      {
+        "Scenario": "Regional customs system outage",
+        "Preparedness": "Full",
+        "Recovery Time Objective": "6 hours",
+        "Current Status": "Ready"
+      }
+    ]
+  },
+  "weather": {
+    "Weather": [
+      {
+        "Temperature": "37°C",
+        "Wind Speed": "14 kn",
+        "Visibility": "10 nm",
+        "Tide": "Falling",
+        "Wave Height": "0.8 m",
+        "Rainfall": "0 mm"
+      },
+      {
+        "Temperature": "38°C",
+        "Wind Speed": "18 kn",
+        "Visibility": "9 nm",
+        "Tide": "Low",
+        "Wave Height": "1.0 m",
+        "Rainfall": "0 mm"
+      },
+      {
+        "Temperature": "39°C",
+        "Wind Speed": "20 kn",
+        "Visibility": "8 nm",
+        "Tide": "Rising",
+        "Wave Height": "1.1 m",
+        "Rainfall": "0 mm"
+      },
+      {
+        "Temperature": "38°C",
+        "Wind Speed": "22 kn",
+        "Visibility": "8 nm",
+        "Tide": "Rising",
+        "Wave Height": "1.2 m",
+        "Rainfall": "0 mm"
+      }
+    ],
+    "External Events": [
+      {
+        "Cyclone": "No",
+        "Strike": "No",
+        "Canal Disruption": "No",
+        "Geopolitical Event": "Regional shipping advisory - Red Sea rerouting",
+        "Shipping Advisory": "Yes"
+      },
+      {
+        "Cyclone": "No",
+        "Strike": "No",
+        "Canal Disruption": "No",
+        "Geopolitical Event": "No",
+        "Shipping Advisory": "No"
+      }
+    ]
+  }
+}
