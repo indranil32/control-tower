@@ -105,6 +105,11 @@ interface SmtpArgs {
   message: string;
 }
 
+/** Doubles a leading '.' on every line, per RFC 5321 §4.5.2. */
+export function dotStuff(message: string): string {
+  return message.replace(/\r\n\./g, '\r\n..').replace(/^\./, '..');
+}
+
 /** Minimal SMTP conversation: EHLO, optional STARTTLS, optional AUTH, send. */
 async function smtpSend(a: SmtpArgs): Promise<void> {
   const implicitTls = a.port === 465;
@@ -124,11 +129,28 @@ async function smtpSend(a: SmtpArgs): Promise<void> {
 
   let sock = await open();
 
+  /**
+   * Reads one complete SMTP reply.
+   *
+   * Accumulates until a terminating line appears: a reply is complete when its
+   * last line is `NNN ` (space), as opposed to the `NNN-` continuation form.
+   * Resolving on the first `data` event would mis-parse any multi-line reply
+   * split across TCP reads — EHLO capability lists routinely are.
+   */
   const read = (): Promise<string> =>
     new Promise((resolve, reject) => {
+      let buf = '';
+      const complete = (text: string): boolean => {
+        const lines = text.split(/\r?\n/).filter((l) => l.length > 0);
+        if (!lines.length) return false;
+        return /^\d{3} /.test(lines[lines.length - 1]);
+      };
       const onData = (d: Buffer) => {
-        cleanup();
-        resolve(d.toString());
+        buf += d.toString();
+        if (complete(buf)) {
+          cleanup();
+          resolve(buf);
+        }
       };
       const onErr = (e: Error) => {
         cleanup();
@@ -142,10 +164,18 @@ async function smtpSend(a: SmtpArgs): Promise<void> {
       sock.on('error', onErr);
     });
 
+  /** The status of a multi-line reply is on its final line. */
+  const statusLine = (reply: string): string => {
+    const lines = reply.split(/\r?\n/).filter((l) => l.length > 0);
+    return lines[lines.length - 1] ?? '';
+  };
+
   const say = async (cmd: string, expect = /^[23]/): Promise<string> => {
     sock.write(cmd + '\r\n');
     const res = await read();
-    if (!expect.test(res)) throw new Error(`SMTP "${cmd.split(' ')[0]}" rejected: ${res.trim().slice(0, 200)}`);
+    if (!expect.test(statusLine(res))) {
+      throw new Error(`SMTP "${cmd.split(' ')[0]}" rejected: ${res.trim().slice(0, 200)}`);
+    }
     return res;
   };
 
@@ -171,9 +201,14 @@ async function smtpSend(a: SmtpArgs): Promise<void> {
     await say(`MAIL FROM:<${a.from}>`);
     await say(`RCPT TO:<${a.to}>`);
     await say('DATA', /^354/);
-    sock.write(a.message + '.\r\n');
+    // Dot-stuffing (RFC 5321 §4.5.2): a line consisting of a single '.' ends
+    // DATA, so any body line beginning with '.' must be doubled or the message
+    // is silently truncated there.
+    sock.write(dotStuff(a.message) + '.\r\n');
     const sent = await read();
-    if (!/^250/.test(sent)) throw new Error(`SMTP body rejected: ${sent.trim().slice(0, 200)}`);
+    if (!/^250/.test(statusLine(sent))) {
+      throw new Error(`SMTP body rejected: ${sent.trim().slice(0, 200)}`);
+    }
     sock.write('QUIT\r\n');
   } finally {
     sock.destroy();

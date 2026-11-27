@@ -271,22 +271,24 @@ test/            golden-file scoring tests + fixtures
 
 ## Known limitations
 
-Tracked honestly rather than discovered later.
+Tracked honestly rather than discovered later. Actionable items are filed as
+[GitHub issues](https://github.com/indranil32/control-tower/issues); the rest are
+recorded decisions.
 
-| # | Limitation |
-|---|---|
-| 1 | Penalty weights and caps are hand-set, not calibrated against operational cost. |
-| 2 | No authentication enforced yet. `OIDC_ISSUER`/`OIDC_AUDIENCE` are wired into config but no guard is applied — **do not expose publicly with real data**. ESG already federates Entra SSO; wiring the same app registration here is the natural next step. |
-| 3 | Ingest API keys are static strings, not per-system credentials with rotation. |
-| 4 | Single tenant. No port/terminal/facility scoping. |
-| 5 | Scores are snapshots; no trend analysis or period-over-period comparison yet (`score_run` history is recorded, so the data is there). |
-| 6 | AI insights are generated on demand, not scheduled, and are not yet surfaced in the alert pipeline. |
-| 7 | SMTP is a minimal implementation (EHLO/STARTTLS/AUTH LOGIN). Uncommon server configurations may need a proper mail library. |
-| 8 | The ten summarizers live in one file. Split per domain if it outgrows review — the `(sheets, rules) → summary` contract is already the seam. |
-| 9 | `expiredPermits` was added to the HSE ruleset after the defaults shipped; any ruleset exported before 2026.11.2 will lack it and merge from defaults on load. |
-| 10 | No row-level edit or delete through the UI. Corrections require re-ingesting the sheet. |
-| 11 | Sharing ESG's PostgreSQL server means a noisy-neighbour and blast-radius coupling between the two applications. Acceptable on a trial; separate servers before production. |
-| 12 | The PostgreSQL host is composed as `<server-name>.postgres.database.azure.com` rather than read from the resource, because ARM does not reliably short-circuit `reference()` inside `if()`. Use `dbHostOverride` for a non-standard FQDN or a sovereign cloud. |
-| 13 | Legacy `.xls` (BIFF) is not supported — only `.xlsx` and `.csv`. The npm `xlsx` package, which reads BIFF, carries unfixed prototype-pollution and ReDoS advisories, and this parses user-uploaded files. ExcelJS is used instead. Re-save `.xls` as `.xlsx`. |
-| 14 | ExcelJS pulls a transitive `uuid` with two **moderate** advisories. The CI gate is set at `high`, so this passes; it is a known accepted risk, not an unnoticed one. |
-| 15 | No integration tests over the database-backed services (ingest, rules, alerts, insights, notify) or the HTTP controllers. The CI smoke step covers the happy path and the 401; everything else in that layer is unverified. This is the largest remaining test gap. |
+| # | Limitation | Issue |
+|---|---|---|
+| 1 | Penalty weights and caps are hand-set, not calibrated against operational cost. | [#4](https://github.com/indranil32/control-tower/issues/4) |
+| 2 | No authentication enforced yet. `OIDC_ISSUER`/`OIDC_AUDIENCE` are wired into config but no guard is applied — **do not expose publicly with real data**. ESG already federates Entra SSO; wiring the same app registration here is the natural next step. | **[#1](https://github.com/indranil32/control-tower/issues/1)** |
+| 3 | Ingest API keys are static strings, not per-system credentials with rotation. | [#2](https://github.com/indranil32/control-tower/issues/2) |
+| 4 | Single tenant. No port/terminal/facility scoping. | [#10](https://github.com/indranil32/control-tower/issues/10) |
+| 5 | Scores are snapshots; no trend analysis or period-over-period comparison yet (`score_run` history is recorded, so the data is there). | [#6](https://github.com/indranil32/control-tower/issues/6) |
+| 6 | AI insights are generated on demand, not scheduled, and are not yet surfaced in the alert pipeline. | [#7](https://github.com/indranil32/control-tower/issues/7) |
+| 7 | SMTP is a minimal implementation (EHLO/STARTTLS/AUTH LOGIN). Dot-stuffing and multi-packet replies are now handled correctly; `AUTH PLAIN`/`XOAUTH2`, attachments and HTML bodies are not. | [#8](https://github.com/indranil32/control-tower/issues/8) |
+| 8 | The ten summarizers live in one file. Split per domain if it outgrows review — the `(sheets, rules) → summary` contract is already the seam. | [#11](https://github.com/indranil32/control-tower/issues/11) |
+| 9 | `expiredPermits` was added to the HSE ruleset after the defaults shipped; any ruleset exported before 2026.11.2 will lack it and merge from defaults on load. | — |
+| 10 | No row-level edit or delete through the UI. Corrections require re-ingesting the sheet. | [#9](https://github.com/indranil32/control-tower/issues/9) |
+| 11 | Sharing ESG's PostgreSQL server means a noisy-neighbour and blast-radius coupling between the two applications. Acceptable on a trial; separate servers before production. | [#5](https://github.com/indranil32/control-tower/issues/5) |
+| 12 | The PostgreSQL host is composed as `<server-name>.postgres.database.azure.com` rather than read from the resource, because ARM does not reliably short-circuit `reference()` inside `if()`. Use `dbHostOverride` for a non-standard FQDN or a sovereign cloud. | — |
+| 13 | Legacy `.xls` (BIFF) is not supported — only `.xlsx` and `.csv`. The npm `xlsx` package, which reads BIFF, carries unfixed prototype-pollution and ReDoS advisories, and this parses user-uploaded files. ExcelJS is used instead. Re-save `.xls` as `.xlsx`. | — |
+| 14 | ExcelJS pulls a transitive `uuid` with two **moderate** advisories. The CI gate is set at `high`, so this passes; it is a known accepted risk, not an unnoticed one. | [#12](https://github.com/indranil32/control-tower/issues/12) |
+| 15 | No integration tests over the database-backed services (ingest, rules, alerts, insights, notify) or the HTTP controllers. The CI smoke step covers the happy path and the 401; everything else in that layer is unverified. This is the largest remaining test gap. | **[#3](https://github.com/indranil32/control-tower/issues/3)** |

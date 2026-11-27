@@ -15,6 +15,7 @@ import { REGISTRY, getSheet, getSystem, type SheetDef } from '../src/registry/re
 import { validateRows } from '../src/ingest/validate';
 import { diffRules } from '../src/rules/rules.service';
 import { parseInsights } from '../src/insights/insights.service';
+import { dotStuff } from '../src/notify/notify.service';
 import { DEFAULT_RULES, cloneRules } from '../src/scoring/rules';
 import { DOMAINS } from '../src/scoring/summarizers';
 import { findSheet } from '../src/scoring/readers';
@@ -256,5 +257,28 @@ describe('parseInsights', () => {
   it('returns nothing for unparseable output rather than throwing', () => {
     expect(parseInsights('I was unable to identify any cross-system findings.')).toHaveLength(0);
     expect(parseInsights('')).toHaveLength(0);
+  });
+});
+
+describe('dotStuff (RFC 5321 §4.5.2)', () => {
+  it('doubles a leading dot so DATA is not terminated early', () => {
+    expect(dotStuff('Hello\r\n.hidden line\r\n')).toBe('Hello\r\n..hidden line\r\n');
+  });
+
+  it('doubles a dot on the very first line', () => {
+    expect(dotStuff('.leading')).toBe('..leading');
+  });
+
+  it('doubles a lone dot line, which would otherwise end the message', () => {
+    expect(dotStuff('a\r\n.\r\nb\r\n')).toBe('a\r\n..\r\nb\r\n');
+  });
+
+  it('leaves dots that are not line-initial alone', () => {
+    const body = 'Observed 58 (below threshold 60).\r\nRuleset 2026.11.2.\r\n';
+    expect(dotStuff(body)).toBe(body);
+  });
+
+  it('handles an empty message', () => {
+    expect(dotStuff('')).toBe('');
   });
 });
