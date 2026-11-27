@@ -14,7 +14,7 @@ computes a figure** — it reasons over numbers the platform computed.
 
 | Capability | How |
 |---|---|
-| **Data entry** | Three channels — manual web form, CSV/Excel upload, inbound API — converging on one validated write path |
+| **Data entry** | Three channels — manual web form, CSV/.xlsx upload, inbound API — converging on one validated write path |
 | **Scoring** | Configurable penalty rules per system, versioned and audited, with an explainable breakdown |
 | **Rule-based insights** | Deterministic flags and alerts, reproducible from data + ruleset |
 | **AI-based insights** | Cross-system patterns the rules don't encode, stored with model and prompt for traceability |
@@ -97,8 +97,10 @@ features are disabled. `/api/health` reports exactly which.
 ### Ingesting data
 
 ```bash
-# CSV / Excel
+# .xlsx (every recognised sheet) or .csv (one sheet, named or inferred)
 curl -F "file=@workbook.xlsx" http://localhost:8000/api/ingest/upload/pcs
+curl -F "file=@anchorage.csv" -F "sheetName=Anchorage Queue" \
+  http://localhost:8000/api/ingest/upload/harbour
 
 # API (source systems)
 curl -X POST http://localhost:8000/api/ingest/api/harbour/Anchorage%20Queue \
@@ -285,4 +287,6 @@ Tracked honestly rather than discovered later.
 | 10 | No row-level edit or delete through the UI. Corrections require re-ingesting the sheet. |
 | 11 | Sharing ESG's PostgreSQL server means a noisy-neighbour and blast-radius coupling between the two applications. Acceptable on a trial; separate servers before production. |
 | 12 | The PostgreSQL host is composed as `<server-name>.postgres.database.azure.com` rather than read from the resource, because ARM does not reliably short-circuit `reference()` inside `if()`. Use `dbHostOverride` for a non-standard FQDN or a sovereign cloud. |
-| 13 | No integration tests over the database-backed services (ingest, rules, alerts, insights, notify) or the HTTP controllers. The CI smoke step covers the happy path and the 401; everything else in that layer is unverified. This is the largest remaining test gap. |
+| 13 | Legacy `.xls` (BIFF) is not supported — only `.xlsx` and `.csv`. The npm `xlsx` package, which reads BIFF, carries unfixed prototype-pollution and ReDoS advisories, and this parses user-uploaded files. ExcelJS is used instead. Re-save `.xls` as `.xlsx`. |
+| 14 | ExcelJS pulls a transitive `uuid` with two **moderate** advisories. The CI gate is set at `high`, so this passes; it is a known accepted risk, not an unnoticed one. |
+| 15 | No integration tests over the database-backed services (ingest, rules, alerts, insights, notify) or the HTTP controllers. The CI smoke step covers the happy path and the 401; everything else in that layer is unverified. This is the largest remaining test gap. |

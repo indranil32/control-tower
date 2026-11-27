@@ -10,7 +10,8 @@
  * (source, actor, file name) is recorded on every batch.
  */
 import { BadRequestException, Injectable } from '@nestjs/common';
-import * as XLSX from 'xlsx';
+import { Readable } from 'node:stream';
+import ExcelJS from 'exceljs';
 import { getSheet, getSystem } from '../registry/registry';
 import { hasDatabase, tx } from '../platform/db/pool';
 import { validateRows, type IngestSource, type ValidationIssue } from './validate';
@@ -113,9 +114,14 @@ export class IngestService {
   }
 
   /**
-   * Parses an uploaded workbook or CSV. A multi-sheet XLSX ingests every sheet
-   * the registry recognises; a CSV carries one sheet, named by the caller or
+   * Parses an uploaded workbook or CSV. A multi-sheet .xlsx ingests every sheet
+   * the registry recognises; a .csv carries one sheet, named by the caller or
    * inferred from the file name.
+   *
+   * Uses ExcelJS rather than SheetJS: the npm `xlsx` package carries unfixed
+   * prototype-pollution and ReDoS advisories, and this method parses files
+   * uploaded by users — the worst place to run a known-vulnerable parser.
+   * Legacy .xls (BIFF) is consequently not supported; .xlsx and .csv are.
    */
   async ingestFile(
     systemId: string,
@@ -127,31 +133,116 @@ export class IngestService {
     const system = getSystem(systemId);
     if (!system) throw new BadRequestException(`Unknown system "${systemId}"`);
 
-    let wb: XLSX.WorkBook;
-    try {
-      wb = XLSX.read(buffer, { type: 'buffer', cellDates: true });
-    } catch (e) {
-      throw new BadRequestException(`Could not parse ${fileName}: ${(e as Error).message}`);
+    if (/\.xls$/i.test(fileName)) {
+      throw new BadRequestException(
+        'Legacy .xls files are not supported. Re-save as .xlsx or export as .csv.',
+      );
     }
 
     const isCsv = /\.csv$/i.test(fileName);
+    const parsed = isCsv
+      ? await this.readCsv(buffer, fileName)
+      : await this.readWorkbook(buffer, fileName);
+
     const outcomes: IngestOutcome[] = [];
+    const skipped: string[] = [];
 
-    for (const wsName of wb.SheetNames) {
+    for (const [wsName, rows] of parsed) {
       const target = isCsv ? (sheetNameHint ?? inferSheetName(systemId, fileName) ?? wsName) : wsName;
-      if (!getSheet(systemId, target)) continue; // unrecognised tab: skip, reported below
-
-      const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets[wsName], { defval: '' });
+      if (!getSheet(systemId, target)) {
+        skipped.push(wsName);
+        continue;
+      }
       outcomes.push(await this.ingest({ systemId, sheetName: target, rows, source: 'upload', actor, fileName, replace: true }));
     }
 
     if (!outcomes.length) {
       throw new BadRequestException(
-        `No recognisable sheets in ${fileName}. Expected one of: ${system.sheets.map((s) => s.name).join(', ')}`,
+        `No recognisable sheets in ${fileName}` +
+          (skipped.length ? ` (found: ${skipped.join(', ')})` : '') +
+          `. Expected one of: ${system.sheets.map((s) => s.name).join(', ')}`,
       );
     }
     return outcomes;
   }
+
+  private async readWorkbook(buffer: Buffer, fileName: string): Promise<Map<string, Record<string, unknown>[]>> {
+    const wb = new ExcelJS.Workbook();
+    try {
+      // The Buffer/ArrayBuffer typing differs across ExcelJS versions; the
+      // runtime accepts a Node Buffer.
+      await wb.xlsx.load(buffer as unknown as ArrayBuffer);
+    } catch (e) {
+      throw new BadRequestException(`Could not parse ${fileName}: ${(e as Error).message}`);
+    }
+
+    const out = new Map<string, Record<string, unknown>[]>();
+    wb.eachSheet((ws) => out.set(ws.name, worksheetToRows(ws)));
+    return out;
+  }
+
+  private async readCsv(buffer: Buffer, fileName: string): Promise<Map<string, Record<string, unknown>[]>> {
+    const wb = new ExcelJS.Workbook();
+    let ws: ExcelJS.Worksheet;
+    try {
+      ws = await wb.csv.read(Readable.from(buffer));
+    } catch (e) {
+      throw new BadRequestException(`Could not parse ${fileName}: ${(e as Error).message}`);
+    }
+    const stem = fileName.replace(/\.[^.]+$/, '');
+    return new Map([[stem, worksheetToRows(ws)]]);
+  }
+}
+
+/** Reads the header row, then maps each subsequent row onto it. */
+function worksheetToRows(ws: ExcelJS.Worksheet): Record<string, unknown>[] {
+  const headers: string[] = [];
+  const headerRow = ws.getRow(1);
+  headerRow.eachCell({ includeEmpty: true }, (cell, col) => {
+    headers[col] = String(cellText(cell.value));
+  });
+
+  const rows: Record<string, unknown>[] = [];
+  ws.eachRow({ includeEmpty: false }, (row, rowNumber) => {
+    if (rowNumber === 1) return;
+    const obj: Record<string, unknown> = {};
+    let hasValue = false;
+    row.eachCell({ includeEmpty: true }, (cell, col) => {
+      const key = headers[col];
+      if (!key) return;
+      const v = cellText(cell.value);
+      if (v !== '') hasValue = true;
+      obj[key] = v;
+    });
+    if (hasValue) rows.push(obj);
+  });
+  return rows;
+}
+
+/**
+ * Flattens a cell to a primitive. ExcelJS returns objects for dates, formulas,
+ * hyperlinks and rich text; the validator expects a scalar.
+ */
+function cellText(v: ExcelJS.CellValue): string | number {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'number') return v;
+  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+  if (typeof v === 'string') return v.trim();
+  if (v instanceof Date) {
+    const iso = v.toISOString();
+    // Keep a time component only when there is one, so date-only cells stay dates.
+    return v.getUTCHours() || v.getUTCMinutes() ? iso.slice(0, 16).replace('T', ' ') : iso.slice(0, 10);
+  }
+  if (typeof v === 'object') {
+    const o = v as unknown as Record<string, unknown>;
+    if ('result' in o) return cellText(o.result as ExcelJS.CellValue);   // formula
+    if ('text' in o) return String(o.text).trim();                        // hyperlink
+    if ('richText' in o) {
+      return (o.richText as { text: string }[]).map((r) => r.text).join('').trim();
+    }
+    if ('error' in o) return '';
+  }
+  return String(v).trim();
 }
 
 /** Best-effort match of a CSV file name against the system's sheet names. */

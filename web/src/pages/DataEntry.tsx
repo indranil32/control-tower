@@ -175,8 +175,8 @@ function Upload({ registry, onChanged }: { registry: SystemDef[]; onChanged: () 
         </select>
       </div>
       <label className="dashed" style={{ display: 'block', cursor: 'pointer' }}>
-        {busy ? 'Parsing…' : 'Choose a .xlsx, .xls or .csv file'}
-        <input type="file" accept=".xlsx,.xls,.csv" style={{ display: 'none' }}
+        {busy ? 'Parsing…' : 'Choose a .xlsx or .csv file'}
+        <input type="file" accept=".xlsx,.csv" style={{ display: 'none' }}
           onChange={(e) => pick(e.target.files?.[0])} />
       </label>
       {error && <div className="notice notice-err" style={{ marginTop: 10 }}>{error}</div>}
